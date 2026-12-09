@@ -27,7 +27,7 @@ public class Product {
 	@Column(nullable = false)
 	private String name;
 
-	@Column(name = "list_price", nullable = false)
+	@Column(name = "list_price", nullable = false, precision = 15, scale = 0)
 	private BigDecimal listPrice;
 
 	@Enumerated(EnumType.STRING)

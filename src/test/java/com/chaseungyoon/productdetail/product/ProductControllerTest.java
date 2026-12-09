@@ -1,6 +1,5 @@
 package com.chaseungyoon.productdetail.product;
 
-import static org.hamcrest.Matchers.closeTo;
 import static org.hamcrest.Matchers.is;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -34,9 +33,7 @@ class ProductControllerTest {
 				.andExpect(content().contentType(MediaType.APPLICATION_JSON))
 				.andExpect(jsonPath("$.productId", is(1001)))
 				.andExpect(jsonPath("$.name", is("무선 블루투스 이어폰")))
-				// BigDecimal(scale=2)이 JSON에 59000.00으로 직렬화되고, jsonPath는 이를
-				// Double로 읽으므로 is(int)가 아닌 closeTo로 수치만 비교한다.
-				.andExpect(jsonPath("$.listPrice", closeTo(59000, 0.001)))
+				.andExpect(jsonPath("$.listPrice", is(59000)))
 				.andExpect(jsonPath("$.saleStatus", is("ON_SALE")))
 				.andExpect(jsonPath("$.maxOrderQuantity", is(5)));
 	}
