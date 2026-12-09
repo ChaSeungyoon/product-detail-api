@@ -38,7 +38,10 @@ public record BenefitResult(
 		return appliedCoupon != null;
 	}
 
-	/** 원 단위 미만을 버리고 scale을 0으로 맞춘다. */
+	/**
+	 * scale을 0으로 맞춘다(예: 3000.00 → 3000).
+	 * 입력 금액은 원 단위로 검증되어 있으므로 여기서 실제로 버려지는 금액은 없다.
+	 */
 	private static BigDecimal toWon(BigDecimal amount) {
 		return amount.setScale(0, RoundingMode.DOWN);
 	}

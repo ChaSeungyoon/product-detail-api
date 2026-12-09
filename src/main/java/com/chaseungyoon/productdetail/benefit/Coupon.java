@@ -7,14 +7,15 @@ import java.time.LocalDateTime;
  * 쿠폰 도메인 객체.
  *
  * <p>2단계에서는 DB에 저장하지 않고 계산기 입력값으로만 쓴다.
- * 잘못된 값으로는 만들 수 없도록 생성 시점에 검증하고, 위반하면 {@link IllegalArgumentException}을 던진다.</p>
+ * 잘못된 값으로는 만들 수 없도록 생성 시점에 검증하고, 위반하면 {@link IllegalArgumentException}을 던진다.
+ * 원 단위 금액(정액 할인 값, 최소 주문금액, 최대 할인금액)에 원 미만이 있으면 거부한다(3000.00처럼 scale만 있는 값은 허용).</p>
  *
  * @param couponId          쿠폰 ID (할인 금액이 같을 때 작은 ID가 우선)
  * @param name              쿠폰 이름
  * @param discountType      할인 방식 (정률/정액)
- * @param discountValue     할인 값. 정률이면 퍼센트(0 초과 100 이하), 정액이면 금액(0 초과)
- * @param minOrderAmount    최소 주문금액 (0 이상). 정가가 이 값 이상이어야 적용 가능
- * @param maxDiscountAmount 최대 할인금액 (0 초과). {@code null}이면 상한 없음
+ * @param discountValue     할인 값. 정률이면 퍼센트(0 초과 100 이하, 소수 허용), 정액이면 원 단위 금액(0 초과)
+ * @param minOrderAmount    최소 주문금액 (0 이상, 원 단위). 정가가 이 값 이상이어야 적용 가능
+ * @param maxDiscountAmount 최대 할인금액 (0 초과, 원 단위). {@code null}이면 상한 없음
  * @param startAt           사용 시작 시각 (이 시각 포함)
  * @param endAt             사용 종료 시각 (이 시각 포함)
  */
@@ -51,6 +52,14 @@ public record Coupon(
 		}
 		if (maxDiscountAmount != null && maxDiscountAmount.signum() <= 0) {
 			throw new IllegalArgumentException("최대 할인금액은 0보다 커야 합니다: " + maxDiscountAmount);
+		}
+		// 원 단위 금액에 원 미만이 있으면 거부한다. 정률 할인 값(퍼센트)은 12.5 같은 소수를 허용한다.
+		if (discountType == DiscountType.AMOUNT) {
+			WonAmounts.requireWholeWon(discountValue, "정액 할인 값");
+		}
+		WonAmounts.requireWholeWon(minOrderAmount, "최소 주문금액");
+		if (maxDiscountAmount != null) {
+			WonAmounts.requireWholeWon(maxDiscountAmount, "최대 할인금액");
 		}
 		if (startAt.isAfter(endAt)) {
 			throw new IllegalArgumentException(

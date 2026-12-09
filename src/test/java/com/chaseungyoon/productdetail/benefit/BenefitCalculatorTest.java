@@ -415,6 +415,64 @@ class BenefitCalculatorTest {
 
 	}
 
+	@Nested
+	@DisplayName("원 미만 금액 정책")
+	class WonUnitPolicy {
+
+		// 원 단위 금액에 원 미만이 있으면 거부하고, 3000.00처럼 scale만 있는 값은 허용한다.
+		// 허용 케이스는 isEqualTo(BigDecimal.equals)로 값과 scale을 함께 비교한다.
+
+		@Test
+		void 정가에_원_미만이_있으면_예외가_발생한다() {
+			Coupon coupon = amountCoupon(1L, "1000", "0");
+
+			assertThatThrownBy(() -> calculator.calculate(new BigDecimal("3000.50"), List.of(coupon)))
+					.isInstanceOf(IllegalArgumentException.class)
+					.hasMessageContaining("정가");
+		}
+
+		@Test
+		void 정가가_3000_00처럼_scale만_있으면_허용하고_결과는_scale_0이다() {
+			Coupon coupon = amountCoupon(1L, "1000", "0");
+
+			BenefitResult result = calculator.calculate(new BigDecimal("3000.00"), List.of(coupon));
+
+			assertThat(result.appliedCoupon()).isEqualTo(coupon);
+			assertThat(result.discountAmount()).isEqualTo(new BigDecimal("1000"));
+			assertThat(result.benefitPrice()).isEqualTo(new BigDecimal("2000"));
+		}
+
+		@Test
+		void 정액_쿠폰_값에_원_미만이_있으면_쿠폰을_만들_수_없다() {
+			assertThatThrownBy(() -> amountCoupon(1L, "3000.50", "0"))
+					.isInstanceOf(IllegalArgumentException.class)
+					.hasMessageContaining("정액 할인 값");
+		}
+
+		@Test
+		void 정액_쿠폰_값이_3000_00처럼_scale만_있으면_허용하고_결과는_scale_0이다() {
+			Coupon coupon = amountCoupon(1L, "3000.00", "0");
+
+			BenefitResult result = calculator.calculate(won("10000"), List.of(coupon));
+
+			assertThat(result.appliedCoupon()).isEqualTo(coupon);
+			assertThat(result.discountAmount()).isEqualTo(new BigDecimal("3000"));
+			assertThat(result.benefitPrice()).isEqualTo(new BigDecimal("7000"));
+		}
+
+		@Test
+		void 정률_할인_값은_12_5처럼_소수여도_허용한다() {
+			// 10,000 × 12.5% = 1,250
+			Coupon coupon = rateCoupon(1L, "12.5", "0", null);
+
+			BenefitResult result = calculator.calculate(won("10000"), List.of(coupon));
+
+			assertThat(result.discountAmount()).isEqualTo(new BigDecimal("1250"));
+			assertThat(result.benefitPrice()).isEqualTo(new BigDecimal("8750"));
+		}
+
+	}
+
 	// ---- 테스트 헬퍼 ----
 
 	private static BigDecimal won(String amount) {

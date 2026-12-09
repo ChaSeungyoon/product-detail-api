@@ -97,4 +97,62 @@ class CouponTest {
 				.isInstanceOf(IllegalArgumentException.class);
 	}
 
+	// ---- 원 미만 금액 정책: 3000.50은 거부, 3000.00은 허용 ----
+
+	@Test
+	void 정액_할인_값에_원_미만이_있으면_예외가_발생한다() {
+		assertThatThrownBy(() -> new Coupon(1L, "쿠폰", DiscountType.AMOUNT, new BigDecimal("3000.50"),
+				BigDecimal.ZERO, null, START, END))
+				.isInstanceOf(IllegalArgumentException.class)
+				.hasMessageContaining("정액 할인 값");
+	}
+
+	@Test
+	void 정액_할인_값이_3000_00처럼_scale만_있으면_생성한다() {
+		Coupon coupon = new Coupon(1L, "쿠폰", DiscountType.AMOUNT, new BigDecimal("3000.00"),
+				BigDecimal.ZERO, null, START, END);
+
+		assertThat(coupon.discountValue()).isEqualByComparingTo("3000");
+	}
+
+	@Test
+	void 최소_주문금액에_원_미만이_있으면_예외가_발생한다() {
+		assertThatThrownBy(() -> new Coupon(1L, "쿠폰", DiscountType.AMOUNT, new BigDecimal("1000"),
+				new BigDecimal("30000.50"), null, START, END))
+				.isInstanceOf(IllegalArgumentException.class)
+				.hasMessageContaining("최소 주문금액");
+	}
+
+	@Test
+	void 최소_주문금액이_30000_00처럼_scale만_있으면_생성한다() {
+		Coupon coupon = new Coupon(1L, "쿠폰", DiscountType.AMOUNT, new BigDecimal("1000"),
+				new BigDecimal("30000.00"), null, START, END);
+
+		assertThat(coupon.minOrderAmount()).isEqualByComparingTo("30000");
+	}
+
+	@Test
+	void 최대_할인금액에_원_미만이_있으면_예외가_발생한다() {
+		assertThatThrownBy(() -> new Coupon(1L, "쿠폰", DiscountType.RATE, new BigDecimal("10"),
+				BigDecimal.ZERO, new BigDecimal("5000.50"), START, END))
+				.isInstanceOf(IllegalArgumentException.class)
+				.hasMessageContaining("최대 할인금액");
+	}
+
+	@Test
+	void 최대_할인금액이_5000_00처럼_scale만_있으면_생성한다() {
+		Coupon coupon = new Coupon(1L, "쿠폰", DiscountType.RATE, new BigDecimal("10"),
+				BigDecimal.ZERO, new BigDecimal("5000.00"), START, END);
+
+		assertThat(coupon.maxDiscountAmount()).isEqualByComparingTo("5000");
+	}
+
+	@Test
+	void 정률_할인_값은_12_5처럼_소수여도_생성한다() {
+		Coupon coupon = new Coupon(1L, "12.5% 할인", DiscountType.RATE, new BigDecimal("12.5"),
+				BigDecimal.ZERO, null, START, END);
+
+		assertThat(coupon.discountValue()).isEqualByComparingTo("12.5");
+	}
+
 }

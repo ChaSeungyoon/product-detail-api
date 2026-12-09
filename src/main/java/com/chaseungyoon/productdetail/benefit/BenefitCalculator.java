@@ -46,7 +46,7 @@ public class BenefitCalculator {
 	/**
 	 * 정가와 쿠폰 목록으로 혜택가를 계산한다.
 	 *
-	 * @param listPrice 정가 (0 이상)
+	 * @param listPrice 정가 (0 이상, 원 단위. 3000.50처럼 원 미만이 있으면 거부, 3000.00은 허용)
 	 * @param coupons   후보 쿠폰 목록 (비어 있을 수 있음, {@code null} 불가)
 	 * @return 계산 결과. 할인 금액과 혜택가는 원 단위(scale 0)
 	 */
@@ -54,6 +54,7 @@ public class BenefitCalculator {
 		if (listPrice == null || listPrice.signum() < 0) {
 			throw new IllegalArgumentException("정가는 0 이상이어야 합니다: " + listPrice);
 		}
+		WonAmounts.requireWholeWon(listPrice, "정가");
 		if (coupons == null) {
 			throw new IllegalArgumentException("쿠폰 목록은 null일 수 없습니다.");
 		}
