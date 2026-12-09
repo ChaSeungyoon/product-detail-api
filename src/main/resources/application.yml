@@ -1,3 +1,7 @@
 spring:
   application:
     name: product-detail-api
+
+app:
+  # 쿠폰 유효기간 판단 등 현재 시각 계산에 쓰는 시간대 (시스템 기본 시간대에 의존하지 않음)
+  time-zone: Asia/Seoul
