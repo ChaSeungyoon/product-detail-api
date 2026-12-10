@@ -9,7 +9,7 @@
 ## 기술 스택
 - Java 17, Spring Boot 3.x, Gradle(Groovy DSL)
 - Spring Web, Spring Data JPA, H2(메모리 DB), Validation
-- 이후 단계에서 추가: Spring Data Redis, Resilience4j, Spring Boot Actuator, springdoc-openapi(Swagger UI), Docker Compose
+- 이후 단계에서 추가: Spring Data Redis, Resilience4j, Docker Compose
 - 테스트: JUnit 5, Mockito, Spring Boot Test
 
 ## 패키지 구조
@@ -69,12 +69,11 @@ common/       캐시 설정, 예외 처리, 공통 응답
 - 비밀 키·비밀번호를 코드나 설정 파일에 직접 쓰지 않는다.
 - 테스트를 지우거나 `@Disabled`로 건너뛰어 통과시키지 않는다.
 - `docs/ai-review-log.md`의 내용은 사용자가 직접 작성한다. 양식을 만드는 것 외에는 수정하지 않는다.
-- 범위 밖: Kotlin, Kafka, Kubernetes, 프론트엔드 화면, 인증·회원
+- 범위 밖: Kotlin, Kafka, Kubernetes, 프론트엔드 화면, 인증·회원, Swagger, Actuator
 
 ## 진행 상황
 - [x] 1. 뼈대, 샘플 데이터, 상품 조회 API(캐시 없이)
-- [ ] 2. 혜택가 계산 + 단위 테스트
+- [x] 2. 혜택가 계산 + 단위 테스트
 - [ ] 3. Redis 캐시 + Docker Compose + 수정 API로 캐시 무효화
 - [ ] 4. 가짜 리뷰 서비스 + 타임아웃·서킷 브레이커·폴백 + 테스트
-- [ ] 5. 상세 응답 조합, 전체 테스트 통과
-- [ ] 6. README, Swagger UI, AI 검증 기록 정리
+- [ ] 5. 상세 응답 조합 + README
