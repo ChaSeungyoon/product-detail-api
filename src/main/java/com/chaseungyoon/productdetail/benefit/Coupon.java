@@ -3,6 +3,8 @@ package com.chaseungyoon.productdetail.benefit;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+import com.chaseungyoon.productdetail.common.WonAmounts;
+
 /**
  * 쿠폰 도메인 객체.
  *

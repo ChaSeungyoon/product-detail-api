@@ -1,6 +1,9 @@
 package com.chaseungyoon.productdetail.product;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
+
+import com.chaseungyoon.productdetail.common.WonAmounts;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -68,6 +71,21 @@ public class Product {
 
 	public Integer getMaxOrderQuantity() {
 		return maxOrderQuantity;
+	}
+
+	/**
+	 * 상품 기본 정보를 수정한다. 트랜잭션 안에서 호출하면 변경 감지로 저장된다.
+	 *
+	 * <p>요청 검증에서 먼저 걸러지지만, 엔티티 불변식으로도 정가의 원 미만을 거부한다.
+	 * 59000.00처럼 scale만 있는 값은 scale 0(59000)으로 맞춰 저장·응답·캐시에서 금액 표기가 바뀌지 않게 한다.
+	 * ({@code stripTrailingZeros()}는 5.9E+4가 되므로 쓰지 않는다)</p>
+	 */
+	public void update(String name, BigDecimal listPrice, SaleStatus saleStatus, Integer maxOrderQuantity) {
+		WonAmounts.requireWholeWon(listPrice, "정가");
+		this.name = name;
+		this.listPrice = listPrice.setScale(0, RoundingMode.UNNECESSARY);
+		this.saleStatus = saleStatus;
+		this.maxOrderQuantity = maxOrderQuantity;
 	}
 
 }

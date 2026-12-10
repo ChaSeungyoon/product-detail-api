@@ -1,0 +1,7 @@
+# 로컬 개발용. 3단계에서는 Redis만 띄우고 앱은 ./gradlew bootRun으로 실행한다.
+# 로컬 전용이라 비밀번호를 두지 않는다(외부에 포트를 열지 말 것).
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:6379:6379"
