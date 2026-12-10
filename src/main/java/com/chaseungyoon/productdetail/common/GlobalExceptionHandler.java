@@ -2,6 +2,7 @@ package com.chaseungyoon.productdetail.common;
 
 import java.util.stream.Collectors;
 
+import com.chaseungyoon.productdetail.mockreview.MockReviewFailureException;
 import com.chaseungyoon.productdetail.product.ProductNotFoundException;
 
 import org.springframework.http.HttpStatus;
@@ -23,6 +24,15 @@ public class GlobalExceptionHandler {
 	public ResponseEntity<ErrorResponse> handleProductNotFound(ProductNotFoundException ex) {
 		ErrorResponse body = new ErrorResponse("PRODUCT_NOT_FOUND", ex.getMessage());
 		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
+	}
+
+	/**
+	 * 가짜 리뷰 서비스가 설정한 실패율에 따라 일부러 낸 장애. 외부 서비스의 500 응답을 흉내 낸다.
+	 */
+	@ExceptionHandler(MockReviewFailureException.class)
+	public ResponseEntity<ErrorResponse> handleMockReviewFailure(MockReviewFailureException ex) {
+		return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+				.body(new ErrorResponse("MOCK_REVIEW_FAILURE", ex.getMessage()));
 	}
 
 	/**
