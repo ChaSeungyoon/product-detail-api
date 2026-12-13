@@ -16,3 +16,6 @@ out/
 
 # macOS
 .DS_Store
+
+# 로그
+*.log

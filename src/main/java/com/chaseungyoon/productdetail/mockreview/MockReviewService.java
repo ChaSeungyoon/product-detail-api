@@ -7,7 +7,7 @@ import java.util.concurrent.ThreadLocalRandom;
 import org.springframework.stereotype.Service;
 
 /**
- * 외부 리뷰 서비스를 흉내 내는 가짜 서비스.
+ * 외부 리뷰 서비스를 흉내 내는 모의 서비스.
  *
  * <p>처리 순서는 <b>① 지연 → ② 실패 판정 → ③ 응답</b>이다. "느리게 응답하다가 실패"하는 장애도 재현된다.</p>
  *
@@ -41,7 +41,7 @@ public class MockReviewService {
 	public MockReviewSummaryResponse getSummary(Long productId) {
 		delay();
 		if (ThreadLocalRandom.current().nextDouble() < properties.failureRate()) {
-			throw new MockReviewFailureException("가짜 리뷰 서비스 장애(설정한 실패율에 따른 실패). productId=" + productId);
+			throw new MockReviewFailureException("모의 리뷰 서비스 장애(설정한 실패율에 따른 실패). productId=" + productId);
 		}
 		return SAMPLE_SUMMARIES.getOrDefault(productId, new MockReviewSummaryResponse(productId, null, 0));
 	}
@@ -56,7 +56,7 @@ public class MockReviewService {
 		}
 		catch (InterruptedException ex) {
 			Thread.currentThread().interrupt();
-			throw new MockReviewFailureException("가짜 리뷰 서비스 지연 중 중단되었습니다.");
+			throw new MockReviewFailureException("모의 리뷰 서비스 지연 중 중단되었습니다.");
 		}
 	}
 

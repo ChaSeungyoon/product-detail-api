@@ -13,7 +13,7 @@ import io.github.resilience4j.circuitbreaker.CircuitBreaker;
 import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
 
 /**
- * 외부 리뷰 서비스(가짜 리뷰 서비스)를 HTTP로 호출하는 클라이언트.
+ * 외부 리뷰 서비스(모의 리뷰 서비스)를 HTTP로 호출하는 클라이언트.
  *
  * <p>장애가 우리 서비스로 번지지 않도록 세 가지를 건다.</p>
  * <ul>

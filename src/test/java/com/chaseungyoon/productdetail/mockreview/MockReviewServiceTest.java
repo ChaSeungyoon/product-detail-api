@@ -9,7 +9,7 @@ import java.time.Duration;
 import org.junit.jupiter.api.Test;
 
 /**
- * 가짜 리뷰 서비스의 지연·실패율 단위 테스트.
+ * 모의 리뷰 서비스의 지연·실패율 단위 테스트.
  *
  * <p>실패율은 0.0(항상 성공)과 1.0(항상 실패)만 써서 결과가 매번 같게 한다.</p>
  */

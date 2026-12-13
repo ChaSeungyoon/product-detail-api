@@ -5,7 +5,7 @@ import java.time.Duration;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
- * 가짜 리뷰 서비스의 장애 재현 설정 ({@code app.mock-review.*}).
+ * 모의 리뷰 서비스의 장애 재현 설정 ({@code app.mock-review.*}).
  *
  * @param delay       응답 전에 기다리는 시간 (0 이상)
  * @param failureRate 실패(500) 비율. 0.0이면 항상 성공, 1.0이면 항상 실패

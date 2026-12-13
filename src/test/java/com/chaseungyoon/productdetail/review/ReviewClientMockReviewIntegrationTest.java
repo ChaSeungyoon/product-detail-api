@@ -18,7 +18,7 @@ import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.TestPropertySource;
 
 /**
- * 리뷰 클라이언트 → 실제 가짜 리뷰 서비스 엔드포인트(/mock-review)를 HTTP로 호출하는 종단 간 테스트.
+ * 리뷰 클라이언트 → 실제 모의 리뷰 서비스 엔드포인트(/mock-review)를 HTTP로 호출하는 종단 간 테스트.
  *
  * <p>앱이 자기 자신을 호출하므로 base-url에 앱 포트가 필요하다. 빈 포트를 하나 받아 바로 닫은 뒤
  * {@code server.port}와 base-url에 함께 넣는다. (컨텍스트마다 새 포트를 받는다)</p>
@@ -38,7 +38,7 @@ class ReviewClientMockReviewIntegrationTest {
 	}
 
 	@Nested
-	@DisplayName("가짜 리뷰 서비스가 정상이면")
+	@DisplayName("모의 리뷰 서비스가 정상이면")
 	class WhenMockReviewIsHealthy {
 
 		@Autowired
@@ -59,7 +59,7 @@ class ReviewClientMockReviewIntegrationTest {
 
 	@Nested
 	@TestPropertySource(properties = "app.mock-review.delay=1500ms")
-	@DisplayName("가짜 리뷰 서비스가 타임아웃보다 느리면")
+	@DisplayName("모의 리뷰 서비스가 타임아웃보다 느리면")
 	class WhenMockReviewIsSlowerThanTimeout {
 
 		private static final Duration MOCK_DELAY = Duration.ofMillis(1500);
@@ -84,7 +84,7 @@ class ReviewClientMockReviewIntegrationTest {
 
 	@Nested
 	@TestPropertySource(properties = "app.mock-review.failure-rate=1.0")
-	@DisplayName("가짜 리뷰 서비스가 항상 실패하면")
+	@DisplayName("모의 리뷰 서비스가 항상 실패하면")
 	class WhenMockReviewAlwaysFails {
 
 		@Autowired

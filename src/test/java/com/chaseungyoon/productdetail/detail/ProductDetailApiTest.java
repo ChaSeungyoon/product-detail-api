@@ -43,7 +43,7 @@ import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
  *
  * <ul>
  *   <li>상품 캐시: {@link InMemoryProductCache}로 바꿔 끼워 실제 Redis에 쓰지 않는다.</li>
- *   <li>리뷰: 목이 아니라 앱 안의 실제 가짜 리뷰 서비스(/mock-review)를 HTTP로 호출한다. 4단계 통합 테스트처럼
+ *   <li>리뷰: 목이 아니라 앱 안의 실제 모의 리뷰 서비스(/mock-review)를 HTTP로 호출한다. 4단계 통합 테스트처럼
  *       빈 포트를 받아 {@code server.port}와 리뷰 base-url에 함께 넣는다.</li>
  *   <li>현재 시각: 2026-06-01 12:00(서울)으로 고정한다. 샘플 쿠폰의 유효기간 판단이 실행 날짜에 따라 바뀌지 않게 하기 위해서다.</li>
  * </ul>
@@ -228,7 +228,7 @@ class ProductDetailApiTest {
 
 		@Test
 		void 상세는_200이고_리뷰_영역만_비운다() throws Exception {
-			// 가짜 리뷰 서비스가 실제로 500을 응답하고, 리뷰 클라이언트가 폴백한다
+			// 모의 리뷰 서비스가 실제로 500을 응답하고, 리뷰 클라이언트가 폴백한다
 			failingMockMvc.perform(get("/api/products/{productId}/detail", 1001L))
 					.andExpect(status().isOk())
 					.andExpect(jsonPath("$.productId", is(1001)))

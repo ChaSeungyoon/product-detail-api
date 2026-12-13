@@ -14,7 +14,7 @@ import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 
 /**
- * 리뷰 클라이언트 테스트용 가짜 리뷰 HTTP 서버 (JDK 내장 {@link HttpServer}, 추가 의존성 없음).
+ * 리뷰 클라이언트 테스트용 모의 리뷰 HTTP 서버 (JDK 내장 {@link HttpServer}, 추가 의존성 없음).
  *
  * <p>실제 HTTP로 응답하므로 지연·실패가 진짜로 일어난다. 테스트 도중 응답 방식(정상·지연·상태 코드)을 바꿀 수 있고,
  * 받은 요청 수를 센다. "서킷이 열리면 리뷰 서비스를 아예 호출하지 않는다"를 요청 수로 확인하기 위해서다.</p>

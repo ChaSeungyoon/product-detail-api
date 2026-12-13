@@ -32,7 +32,7 @@ public class GlobalExceptionHandler {
 	}
 
 	/**
-	 * 가짜 리뷰 서비스가 설정한 실패율에 따라 일부러 낸 장애. 외부 서비스의 500 응답을 흉내 낸다.
+	 * 모의 리뷰 서비스가 설정한 실패율에 따라 일부러 낸 장애. 외부 서비스의 500 응답을 흉내 낸다.
 	 */
 	@ExceptionHandler(MockReviewFailureException.class)
 	public ResponseEntity<ErrorResponse> handleMockReviewFailure(MockReviewFailureException ex) {

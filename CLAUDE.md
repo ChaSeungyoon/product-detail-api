@@ -19,7 +19,7 @@ product/      상품 (Controller, Service, Repository, Entity)
 benefit/      쿠폰·혜택가 계산 (BenefitCalculator)
 stock/        재고·판매 상태
 review/       리뷰 클라이언트 (타임아웃·서킷 브레이커·폴백)
-mockreview/   가짜 리뷰 서비스 (지연 시간·실패율 설정 가능)
+mockreview/   모의 리뷰 서비스 (지연 시간·실패율 설정 가능)
 detail/       상품 상세 조합 (ProductDetailService, 응답 DTO)
 common/       캐시 설정, 예외 처리, 공통 응답
 ```
@@ -75,5 +75,5 @@ common/       캐시 설정, 예외 처리, 공통 응답
 - [x] 1. 뼈대, 샘플 데이터, 상품 조회 API(캐시 없이)
 - [x] 2. 혜택가 계산 + 단위 테스트
 - [x] 3. Redis 캐시 + Docker Compose + 수정 API로 캐시 무효화
-- [x] 4. 가짜 리뷰 서비스 + 타임아웃·서킷 브레이커·폴백 + 테스트
+- [x] 4. 모의 리뷰 서비스 + 타임아웃·서킷 브레이커·폴백 + 테스트
 - [x] 5. 상세 응답 조합 + README
